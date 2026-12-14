@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital E-Portfolio | JERON KIM F. CASENCIA</title>
+<style>
+:root{--bg:#000;--text:#fff;--mute:#b9b9b9;--orange:#f08a3c;--deep:#b8541a;--line:#3a3a3a;--card:#0e0e0e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Segoe UI",system-ui,-apple-system,sans-serif;
+background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 12%,#fff,transparent),radial-gradient(2px 2px at 62% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 58%,#fff,transparent),radial-gradient(1.5px 1.5px at 74% 70%,#fff,transparent);background-repeat:no-repeat}
+a{color:var(--orange)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1,h2,h3{font-weight:400;line-height:1.15;margin:0 0 .5em}
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.92);backdrop-filter:blur(6px);display:flex;align-items:center;gap:1.5rem;padding:.9rem 2rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.8rem;letter-spacing:.2em;font-size:.9rem;text-decoration:none;color:var(--text);margin-right:auto}
+.logo i{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:700 1.1rem Georgia,serif}
+.links{display:flex;gap:1.6rem;flex-wrap:wrap}
+.links a{color:var(--text);text-decoration:none;font-size:.95rem}
+.links a:hover{color:var(--orange)}
+.pill{display:inline-block;border:1px solid #fff;border-radius:999px;padding:.4rem 1.8rem;color:#fff;text-decoration:none;font-size:.85rem;background:transparent}
+.pill:hover{background:var(--orange);border-color:var(--orange);color:#000}
+.btns{display:flex;gap:.8rem}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1rem;max-width:1200px;margin:auto;padding:3rem 2rem 4rem;min-height:78vh}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:.1em}
+.hero h2{font-size:1.5rem;color:var(--text);margin-bottom:1rem}
+.hero p{max-width:46ch;color:var(--mute);font-size:.95rem}
+.dots{display:flex;gap:.5rem;margin:1.2rem 0}
+.dots span{width:8px;height:8px;border-radius:50%;background:#fff}
+.dots span:not(:first-child){opacity:.5}
+.shape{width:100%;height:auto}
+/* content */
+main{max-width:1000px;margin:auto;padding:0 2rem 4rem}
+section{padding:2.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:2rem}
+.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.25rem}
+.index a{display:block;padding:1.1rem 1.3rem;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--text);background:var(--card)}
+.index a:hover{border-color:var(--orange)}
+.index b{display:block;font-weight:600;font-size:1.05rem;color:var(--orange)}
+.index small{color:var(--mute)}
+.artifact{display:grid;place-items:center;min-height:220px;border:2px dashed #555;border-radius:18px;padding:1rem;text-align:center;color:var(--mute);margin:1rem 0}
+.artifact img,.artifact video{max-width:100%;height:auto;border-radius:12px}
+.reflection{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:18px;padding:1rem 1.4rem}
+.reflection h3{font-size:1.1rem;color:var(--orange)}
+section ul{margin:.4rem 0 1rem;padding-left:1.2rem}
+section li{margin:.2rem 0}
+.btns.wrap{flex-wrap:wrap;max-width:34rem}
+.pill.sm{padding:.3rem 1.1rem;font-size:.8rem}
+.eyebrow{letter-spacing:.14em;font-size:.78rem;color:var(--orange);margin:0 0 1rem}
+.sub{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1.2rem;margin:1rem 0;font-size:.95rem}
+.sub dt{color:var(--mute)}
+.sub dd{margin:0}
+.proofs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.proofs .artifact{min-height:180px;margin:1rem 0}
+@media (max-width:700px){.proofs{grid-template-columns:1fr}}
+.artifact.has{display:block;text-align:left;padding:.6rem;border:1px solid var(--line);border-style:solid}
+.artifact.has .cap{margin:0 0 .5rem;color:var(--orange);font-weight:600;font-size:.9rem}
+.artifact.has a{display:block}
+.artifact.has img{width:100%;display:block;margin:0 0 .6rem;border-radius:12px}
+.thumb{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;color:inherit}
+.artifact.has .thumb img{margin:0}
+.thumb .badge{position:absolute;right:.6rem;bottom:.6rem;background:rgba(0,0,0,.85);border:1px solid #fff;border-radius:999px;padding:.25rem .9rem;font-size:.8rem;color:#fff}
+.thumb:hover .badge,.thumb:focus-visible .badge{background:var(--orange);border-color:var(--orange);color:#000}
+.viewer{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 1rem 1rem}
+.viewer[hidden]{display:none}
+.viewer figure{margin:0;max-width:min(1100px,88vw);display:flex;flex-direction:column;align-items:center}
+.viewer #vimg{max-width:100%;max-height:68vh;object-fit:contain;border-radius:8px}
+.viewer figcaption{margin-top:.7rem;color:var(--mute);font-size:.9rem}
+.vbtn{position:absolute;background:rgba(0,0,0,.6);color:#fff;border:1px solid #fff;border-radius:50%;width:44px;height:44px;font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.vbtn:hover{background:var(--orange);border-color:var(--orange);color:#000}
+.vclose{top:.8rem;right:.8rem}
+.vprev{left:.8rem;top:45%}
+.vnext{right:.8rem;top:45%}
+.vthumbs{display:flex;gap:.5rem;overflow-x:auto;max-width:94vw;padding:.7rem .2rem}
+.vthumbs button{flex:none;padding:0;border:2px solid transparent;background:none;border-radius:6px;cursor:pointer}
+.vthumbs button[aria-current="true"]{border-color:var(--orange)}
+.vthumbs img{height:56px;width:auto;display:block;border-radius:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.2rem 0 1.5rem}
+.stats div{border:1px solid var(--line);border-radius:18px;padding:.9rem 1.1rem;background:var(--card)}
+.stats b{display:block;font-size:1.9rem;font-weight:400;color:var(--orange);line-height:1.1}
+.stats span{color:var(--mute);font-size:.85rem}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-bottom:1.5rem}
+.theme{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--orange);border-radius:18px;padding:1.1rem 1.3rem}
+.theme:nth-child(2){border-top-color:#ffb066}
+.theme:nth-child(3){border-top-color:var(--deep)}
+.theme h3{font-size:1.15rem;margin-bottom:.4rem}
+.theme p{color:var(--mute);font-size:.93rem;margin:.2rem 0 .8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips a{border:1px solid var(--orange);border-radius:999px;padding:.1rem .8rem;font-size:.8rem;text-decoration:none;color:var(--text)}
+.chips a:hover{background:var(--orange);color:#000}
+.wrapup{border:1px solid var(--orange);border-radius:18px;background:var(--card);padding:1.4rem 1.6rem}
+.wrapup .label{color:var(--orange);letter-spacing:.12em;font-size:.8rem;font-weight:600;margin:0 0 .8rem}
+.sign{color:var(--mute);font-size:.9rem;margin-top:1rem}
+.back{display:inline-block;margin-top:1.25rem;font-size:.9rem}
+footer{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;padding:2rem;border-top:1px solid var(--line);font-size:.9rem}
+footer a{color:var(--text);text-decoration:none}
+footer a:hover{color:var(--orange)}
+@media (max-width:800px){.hero{grid-template-columns:1fr;padding-top:1.5rem}.bar{padding:.8rem 1rem}}
+</style>
+</head>
+<body>
+
+<!--
+HOW TO EDIT (delete this note when done):
+1. Search for text in CAPITALS (YOUR NAME, SUBJECT, etc.) and replace it.
+2. Certificates go in the cert folder (sem1.png ... sem8.png). Screenshots go in ss/sem1, ss/sem2 ... (S1P1.png, S1P2.png ... up to P35). They show up automatically.
+3. To add a video: <a href="LINK">Watch video</a>, or <video controls src="clip.mp4"></video>.
+4. To add another seminar: copy a whole <section> block, change its id, and add a matching card in the index.
+-->
+
+<header class="bar" id="top">
+  <a class="logo" href="#top"><i>J</i>JERON KIM F. CASENCIA</a>
+  <nav class="links" aria-label="Main">
+    <a href="#top">Home</a>
+    <a href="#index">Index</a>
+    <a href="#conclusion">Conclusion</a>
+  </nav>
+  <div class="btns">
+    <a class="pill" href="#index">Index</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <p class="eyebrow">RIZAL TECHNOLOGICAL UNIVERSITY &bull; COLLEGE OF ENGINEERING</p>
+    <h1>Digital E-Portfolio</h1>
+    <h2>CPE407: Seminars and Fieldtrips</h2>
+    <dl class="sub">
+      <dt>Submitted by</dt><dd>JERON KIM F. CASENCIA</dd>
+      <dt>Program &amp; Section</dt><dd>BS Computer Engineering &nbsp;|&nbsp; Section 701A</dd>
+      <dt>Academic Term</dt><dd>First Semester, SY 2026&ndash;2027</dd>
+    </dl>
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="btns wrap" role="navigation" aria-label="Seminars"><a class="pill sm" href="#seminar1">Seminar 1</a><a class="pill sm" href="#seminar2">Seminar 2</a><a class="pill sm" href="#seminar3">Seminar 3</a><a class="pill sm" href="#seminar4">Seminar 4</a><a class="pill sm" href="#seminar5">Seminar 5</a><a class="pill sm" href="#seminar6">Seminar 6</a><a class="pill sm" href="#seminar7">Seminar 7</a><a class="pill sm" href="#seminar8">Seminar 8</a></div>
+  </div>
+  <svg class="shape" viewBox="0 0 520 440" role="img" aria-label="Abstract orange shapes">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset=".5" stop-color="#f08a3c"/><stop offset="1" stop-color="#9a420f"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc58f" stop-opacity=".55"/><stop offset="1" stop-color="#ffc58f" stop-opacity="0"/></linearGradient>
+      <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/></pattern>
+    </defs>
+    <path d="M300 40 L470 40 L470 200 L380 120 Z" fill="url(#h)"/>
+    <circle cx="70" cy="70" r="20" fill="url(#g1)"/>
+    <circle cx="30" cy="115" r="12" fill="url(#g1)"/>
+    <path d="M40 380 L150 190 L225 340 L320 130 L405 330 L490 110" fill="none" stroke="url(#g1)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 380 L150 190 L225 340 L320 130 L405 330 L490 110" fill="none" stroke="url(#g2)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" transform="translate(-6,-10)"/>
+    <path d="M20 400 a22 22 0 1 1 30 -26" fill="none" stroke="url(#g1)" stroke-width="16" stroke-linecap="round" transform="translate(0,10)"/>
+  </svg>
+</div>
+
+<main>
+
+<section id="index">
+  <h2>Index</h2>
+  <p>Select a seminar to jump to it. Every section has a link back here.</p>
+  <div class="index">
+    <a href="#seminar1"><b>Seminar 1</b><small>Intellectual Property, Trademarks and Patents<br>October 1, 2026</small></a>
+    <a href="#seminar2"><b>Seminar 2</b><small>AI Powered Chipsets<br>October 25, 2026</small></a>
+    <a href="#seminar3"><b>Seminar 3</b><small>MicroPython for Microcontrollers<br>November 7, 2026</small></a>
+    <a href="#seminar4"><b>Seminar 4</b><small>Wireless Unwired<br>November 11, 2026</small></a>
+    <a href="#seminar5"><b>Seminar 5</b><small>Blockchain Unchained<br>November 25, 2026</small></a>
+    <a href="#seminar6"><b>Seminar 6</b><small>The SDLC in Industry<br>November 28, 2026</small></a>
+    <a href="#seminar7"><b>Seminar 7</b><small>Renewable Energy, Sensors, IoT and AIoT<br>November 28, 2026</small></a>
+    <a href="#seminar8"><b>Seminar 8</b><small>LoRaWAN for Disaster Risk Reduction<br>December 2, 2026</small></a>
+    <a href="#conclusion"><b>Conclusion</b><small>Wrap-up and overall reflection<br>What the semester taught me</small></a>
+  </div>
+</section>
+
+<section id="seminar1">
+  <h2>Seminar 1: Intellectual Property, Trademarks and Patents</h2>
+  <p><strong>Date:</strong> October 1, 2026 &middot; <strong>2-in-1 Seminar</strong> &middot; <strong>Platform:</strong> Google Meet</p>
+  <ul><li>Module 1: Fundamentals of Intellectual Property Modular Course Series</li><li>Module 2: Trademarks and Branding, Prior Art Search and Patent Basic Concepts</li></ul>
+  <div class="proofs">
+    <div class="artifact slot-cert" data-n="1"><span><strong>Certificate</strong><br>Save it as cert/sem1.png and it will show here</span></div>
+    <div class="artifact slot-ss" data-n="1"><span><strong>Screenshots</strong><br>Save them in ss/sem1/ as S1P1.png, S1P2.png, and so on (up to P35)</span></div>
+  </div>
+  <div class="reflection">
+    <h3>Reflection</h3>
+    <p><strong>Module 1:</strong> Before this seminar, I thought intellectual property only meant copyright for music or movies. I learned that it also covers patents, trademarks, and other creations, and that it protects the hard work of creators and engineers like us. I realized that even our school projects and future inventions can be protected, so it is important to learn the basics early.</p>
+    <p><strong>Module 2:</strong> This part was about trademarks and branding, prior art search, and the basics of patents. I learned that a brand name or logo can be protected, and that before filing a patent you must check if someone already made the same idea. As a computer engineering student, this will help me if I ever build my own device or start a business. This seminar shows my achievement because I can now explain the basic IP terms and know where to start protecting an idea.</p>
+  </div>
+  <p><a class="back" href="#index">Back to index</a> &middot; <a class="back" href="#seminar2">Seminar 2 &rarr;</a></p>
+</section>
+
+<section id="seminar2">
+  <h2>Seminar 2: AI Powered Chipsets</h2>
+  <p><strong>Date:</strong> October 25, 2026 &middot; <strong>Platform:</strong> Google Meet</p>
+  <ul><li>AI Powered Chipsets</li></ul>
+  <div class="proofs">
+    <div class="artifact slot-cert" data-n="2"><span><strong>Certificate</strong><br>Save it as cert/sem2.png and it will show here</span></div>
+    <div class="artifact slot-ss" data-n="2"><span><strong>Screenshots</strong><br>Save them in ss/sem2/ as S2P1.png, S2P2.png, and so on (up to P35)</span></div>
+  </div>
+  <div class="reflection">
+    <h3>Reflection</h3>
+    <p>This seminar introduced me to AI powered chipsets, which are processors made to run AI tasks faster and with less power than regular chips. I found it interesting because I usually think of AI as software, but it also depends a lot on the hardware inside our devices. It made me curious how gadgets can do things like face recognition right on the device. This seminar shows my achievement because I now understand how hardware and AI work together, and it motivates me to study computer architecture more seriously.</p>
+  </div>
+  <p><a class="back" href="#seminar1">&larr; Seminar 1</a> &middot; <a class="back" href="#index">Back to index</a> &middot; <a class="back" href="#seminar3">Seminar 3 &rarr;</a></p>
+</section>
+
+<section id="seminar3">
+  <h2>Seminar 3: MicroPython for Microcontrollers</h2>
+  <p><strong>Date:</strong> November 7, 2026 &middot; <strong>Platform:</strong> Google Meet</p>
+  <ul><li>MicroPython: Programming Microcontrollers Using a High-Level Language</li></ul>
+  <div class="proofs">
+    <div class="artifact slot-cert" data-n="3"><span><strong>Certificate</strong><br>Save it as cert/sem3.png and it will show here</span></div>
+    <div class="artifact slot-ss" data-n="3"><span><strong>Screenshots</strong><br>Save them in ss/sem3/ as S3P1.png, S3P2.png, and so on (up to P35)</span></div>
+  </div>
+  <div class="reflection">
+    <h3>Reflection</h3>
+    <p>I learned that MicroPython lets us program microcontrollers using Python, a high-level language, instead of long and complicated low-level code. That felt easier for a beginner like me since Python is already familiar from our subjects. I think this will help me make small embedded projects, like sensors and LEDs, faster. This seminar shows my achievement because I now know that coding hardware does not have to be hard, and I want to try it on a real board myself.</p>
+  </div>
+  <p><a class="back" href="#seminar2">&larr; Seminar 2</a> &middot; <a class="back" href="#index">Back to index</a> &middot; <a class="back" href="#seminar4">Seminar 4 &rarr;</a></p>
+</section>
+
+<section id="seminar4">
+  <h2>Seminar 4: Wireless Unwired</h2>
+  <p><strong>Date:</strong> November 11, 2026 &middot; <strong>Platform:</strong> Google Meet</p>
+  <ul><li>Wireless Unwired: Understanding Wireless Technologies and Modern Connectivity</li></ul>
+  <div class="proofs">
+    <div class="artifact slot-cert" data-n="4"><span><strong>Certificate</strong><br>Save it as cert/sem4.png and it will show here</span></div>
+    <div class="artifact slot-ss" data-n="4"><span><strong>Screenshots</strong><br>Save them in ss/sem4/ as S4P1.png, S4P2.png, and so on (up to P35)</span></div>
+  </div>
+  <div class="reflection">
+    <h3>Reflection</h3>
+    <p>This seminar explained how wireless technologies work and how they keep us connected every day, like Wi-Fi, Bluetooth, and mobile networks. I never really thought about how many wireless signals are around us until this topic. It helped me see the differences in range, speed, and power use, which is important when choosing what to use for a project. This seminar shows my achievement because I can now explain the basics of modern connectivity and why it matters in computer engineering.</p>
+  </div>
+  <p><a class="back" href="#seminar3">&larr; Seminar 3</a> &middot; <a class="back" href="#index">Back to index</a> &middot; <a class="back" href="#seminar5">Seminar 5 &rarr;</a></p>
+</section>
+
+<section id="seminar5">
+  <h2>Seminar 5: Blockchain Unchained</h2>
+  <p><strong>Date:</strong> November 25, 2026 &middot; <strong>Platform:</strong> Google Meet</p>
+  <ul><li>Blockchain Unchained: From Fundamentals to Real-World Innovation</li></ul>
+  <div class="proofs">
+    <div class="artifact slot-cert" data-n="5"><span><strong>Certificate</strong><br>Save it as cert/sem5.png and it will show here</span></div>
+    <div class="artifact slot-ss" data-n="5"><span><strong>Screenshots</strong><br>Save them in ss/sem5/ as S5P1.png, S5P2.png, and so on (up to P35)</span></div>
+  </div>
+  <div class="reflection">
+    <h3>Reflection</h3>
+    <p>Before this seminar, I thought blockchain was only about cryptocurrency. I learned that it is a way of recording data in linked blocks that are very hard to change, and that it can also be used for records, supply chains, and security. Learning the real-world uses made it less confusing and more interesting for me. This seminar shows my achievement because I now understand the fundamentals and can see how blockchain can be applied beyond crypto.</p>
+  </div>
+  <p><a class="back" href="#seminar4">&larr; Seminar 4</a> &middot; <a class="back" href="#index">Back to index</a> &middot; <a class="back" href="#seminar6">Seminar 6 &rarr;</a></p>
+</section>
+
+<section id="seminar6">
+  <h2>Seminar 6: The SDLC in Industry</h2>
+  <p><strong>Date:</strong> November 28, 2026 &middot; <strong>Platform:</strong> Google Meet</p>
+  <ul><li>From Classroom to Codebase: The SDLC in Industry</li></ul>
+  <div class="proofs">
+    <div class="artifact slot-cert" data-n="6"><span><strong>Certificate</strong><br>Save it as cert/sem6.png and it will show here</span></div>
+    <div class="artifact slot-ss" data-n="6"><span><strong>Screenshots</strong><br>Save them in ss/sem6/ as S6P1.png, S6P2.png, and so on (up to P35)</span></div>
+  </div>
+  <div class="reflection">
+    <h3>Reflection</h3>
+    <p>Before this seminar, I only thought of software development as writing code that works for our school projects. I learned about the software development life cycle (SDLC), which are the stages from planning and design to coding, testing, release, and maintenance, and how companies follow it so teams can build software in an organized way. The seminar showed me that in industry, writing code is only one part of the job, and things like teamwork, documentation, and testing matter just as much. As a computer engineering student, this helps me prepare for working in a real team after graduation. This seminar shows my achievement because I can now explain the stages of the SDLC and see the difference between classroom projects and real industry work.</p>
+  </div>
+  <p><a class="back" href="#seminar5">&larr; Seminar 5</a> &middot; <a class="back" href="#index">Back to index</a> &middot; <a class="back" href="#seminar7">Seminar 7 &rarr;</a></p>
+</section>
+
+<section id="seminar7">
+  <h2>Seminar 7: Renewable Energy, Sensors, IoT and AIoT</h2>
+  <p><strong>Date:</strong> November 28, 2026 &middot; <strong>2-in-1 Seminar</strong> &middot; <strong>Platform:</strong> Zoom</p>
+  <ul><li>Webinar 1: Renewable Energy Technologies: Applications, Opportunities, and Limitations</li><li>Webinar 2: Sensors, IoT, and AIoT for Smart Energy Systems</li></ul>
+  <div class="proofs">
+    <div class="artifact slot-cert" data-n="7"><span><strong>Certificate</strong><br>Save it as cert/sem7.png and it will show here</span></div>
+    <div class="artifact slot-ss" data-n="7"><span><strong>Screenshots</strong><br>Save them in ss/sem7/ as S7P1.png, S7P2.png, and so on (up to P35)</span></div>
+  </div>
+  <div class="reflection">
+    <h3>Reflection</h3>
+    <p><strong>Webinar 1:</strong> This webinar talked about renewable energy technologies like solar and wind, including where they are used, the opportunities they bring, and their limitations. I learned that renewable energy is great for the environment, but it also has challenges like depending on the weather and needing storage. It made me appreciate that engineers have to balance the benefits and limits when designing solutions.</p>
+    <p><strong>Webinar 2:</strong> This one was about sensors, IoT, and AIoT for smart energy systems. I learned that sensors collect data, IoT sends it over the internet, and AI helps analyze it to manage energy better. It connected well with our computer engineering lessons and showed me that our skills can help solve energy problems. These webinars show my achievement because I can now see how technology and energy work together.</p>
+  </div>
+  <p><a class="back" href="#seminar6">&larr; Seminar 6</a> &middot; <a class="back" href="#index">Back to index</a> &middot; <a class="back" href="#seminar8">Seminar 8 &rarr;</a></p>
+</section>
+
+<section id="seminar8">
+  <h2>Seminar 8: LoRaWAN for Disaster Risk Reduction</h2>
+  <p><strong>Date:</strong> December 2, 2026 &middot; <strong>Platform:</strong> Google Meet</p>
+  <ul><li>From Node to Alert: An Intro Workshop to LoRaWAN for Disaster Risk Reduction Projects</li></ul>
+  <div class="proofs">
+    <div class="artifact slot-cert" data-n="8"><span><strong>Certificate</strong><br>Save it as cert/sem8.png and it will show here</span></div>
+    <div class="artifact slot-ss" data-n="8"><span><strong>Screenshots</strong><br>Save them in ss/sem8/ as S8P1.png, S8P2.png, and so on (up to P35)</span></div>
+  </div>
+  <div class="reflection">
+    <h3>Reflection</h3>
+    <p>This workshop was an introduction to LoRaWAN and how it can be used in disaster risk reduction projects, from the sensor node all the way to the alert. I learned that LoRaWAN can send small amounts of data over long distances using very little power, which is useful where regular internet is weak. Since the Philippines often experiences typhoons and floods, I realized how helpful this can be for early warning systems. This workshop shows my achievement because I can now explain the basic flow of a LoRaWAN system and see how engineering can help protect communities.</p>
+  </div>
+  <p><a class="back" href="#seminar7">&larr; Seminar 7</a> &middot; <a class="back" href="#index">Back to index</a> &middot; <a class="back" href="#conclusion">Conclusion &rarr;</a></p>
+</section>
+
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <p>A look back at all eight seminars and what they added up to.</p>
+
+  <div class="stats">
+    <div><b>8</b><span>Seminars attended</span></div>
+    <div><b>10</b><span>Topics covered</span></div>
+    <div><b>Oct 1 &ndash; Dec 2</b><span>2026</span></div>
+  </div>
+
+  <div class="themes">
+    <div class="theme">
+      <h3>Embedded Systems &amp; Connectivity</h3>
+      <p>MicroPython, wireless technologies, and LoRaWAN showed me how code and hardware talk to each other and to the world around them.</p>
+      <div class="chips"><a href="#seminar3">Seminar 3</a><a href="#seminar4">Seminar 4</a><a href="#seminar8">Seminar 8</a></div>
+    </div>
+    <div class="theme">
+      <h3>AI, Software &amp; Emerging Tech</h3>
+      <p>AI chipsets, blockchain, and the SDLC gave me a picture of where technology is going and how real software gets built.</p>
+      <div class="chips"><a href="#seminar2">Seminar 2</a><a href="#seminar5">Seminar 5</a><a href="#seminar6">Seminar 6</a></div>
+    </div>
+    <div class="theme">
+      <h3>Innovation, Energy &amp; IP</h3>
+      <p>Learning how to protect ideas and how sensors, IoT, and AIoT support renewable energy showed me engineering that creates value and helps people.</p>
+      <div class="chips"><a href="#seminar1">Seminar 1</a><a href="#seminar7">Seminar 7</a></div>
+    </div>
+  </div>
+
+  <div class="wrapup">
+    <p class="label">COURSE REFLECTION &mdash; CPE407: SEMINARS AND FIELDTRIPS</p>
+    <p>Putting this e-portfolio together made me look back at the whole semester, not just one seminar at a time. When I placed all eight seminars side by side, I noticed how they connect: chips and microcontrollers, wireless and LoRaWAN, then the software side with blockchain and the SDLC, plus intellectual property and renewable energy. It reminded me that computer engineering is about hardware and software working together to solve real problems.</p>
+    <p>These seminars also taught me things that regular classes do not always cover, like how to protect an idea, how companies build software in teams, and how technology can help with disasters and energy. Next time, I want to take better notes and ask more questions during the sessions. I am proud that I finished all of them, and I want to use what I learned in my future projects and in my career as a computer engineer.</p>
+    <p class="sign">JERON KIM F. CASENCIA &middot; BS Computer Engineering &middot; Section 701A &middot; Rizal Technological University</p>
+  </div>
+
+  <p><a class="back" href="#seminar8">&larr; Seminar 8</a> &middot; <a class="back" href="#index">Back to index</a> &middot; <a class="back" href="#top">Back to top</a></p>
+</section>
+
+</main>
+
+<footer>
+  <a href="#index">Index</a>
+  <a href="#conclusion">Conclusion</a>
+  <a href="#top">Back to top</a>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button type="button" class="vbtn vclose" id="vclose" aria-label="Close">&times;</button>
+  <button type="button" class="vbtn vprev" id="vprev" aria-label="Previous image">&lsaquo;</button>
+  <figure><img id="vimg" alt=""><figcaption id="vcap"></figcaption></figure>
+  <button type="button" class="vbtn vnext" id="vnext" aria-label="Next image">&rsaquo;</button>
+  <div class="vthumbs" id="vthumbs"></div>
+</div>
+<script>
+(function(){
+var EXT=['png','jpg','jpeg','webp','PNG','JPG','JPEG','WEBP'];
+var MAX=35;
+function load(url){
+  return new Promise(function(done){
+    var im=new Image();
+    im.onload=function(){done(im);};
+    im.onerror=function(){done(null);};
+    im.src=url;
+  });
+}
+async function loadAny(base){
+  for(var i=0;i<EXT.length;i++){
+    var im=await load(base+'.'+EXT[i]);
+    if(im){return im;}
+  }
+  return null;
+}
+
+/* ---------- popup viewer ---------- */
+var viewer=document.getElementById('viewer'),
+    vimg=document.getElementById('vimg'),
+    vcap=document.getElementById('vcap'),
+    vthumbs=document.getElementById('vthumbs'),
+    vprev=document.getElementById('vprev'),
+    vnext=document.getElementById('vnext'),
+    vclose=document.getElementById('vclose');
+var cur={imgs:[],i:0,title:'',trigger:null};
+
+function render(){
+  var im=cur.imgs[cur.i];
+  vimg.src=im.src;
+  vimg.alt=cur.title+' '+(cur.i+1);
+  vcap.textContent=cur.title+' - '+(cur.i+1)+' of '+cur.imgs.length;
+  Array.prototype.forEach.call(vthumbs.children,function(b,k){
+    if(k===cur.i){b.setAttribute('aria-current','true');b.scrollIntoView({inline:'center',block:'nearest'});}
+    else{b.removeAttribute('aria-current');}
+  });
+}
+function go(d){
+  var n=cur.imgs.length;
+  cur.i=(cur.i+d+n)%n;
+  render();
+}
+function openViewer(imgs,i,title,trigger){
+  cur={imgs:imgs,i:i,title:title,trigger:trigger};
+  vthumbs.innerHTML='';
+  var many=imgs.length>1;
+  vprev.hidden=vnext.hidden=vthumbs.hidden=!many;
+  if(many){
+    imgs.forEach(function(im,k){
+      var b=document.createElement('button');
+      b.type='button';
+      b.setAttribute('aria-label','Go to image '+(k+1));
+      var t=document.createElement('img');
+      t.src=im.src;t.alt='';
+      b.appendChild(t);
+      b.onclick=function(){cur.i=k;render();};
+      vthumbs.appendChild(b);
+    });
+  }
+  viewer.hidden=false;
+  document.body.style.overflow='hidden';
+  render();
+  vclose.focus();
+}
+function closeViewer(){
+  viewer.hidden=true;
+  document.body.style.overflow='';
+  vimg.removeAttribute('src');
+  if(cur.trigger){cur.trigger.focus();}
+}
+vclose.onclick=closeViewer;
+vprev.onclick=function(){go(-1);};
+vnext.onclick=function(){go(1);};
+viewer.addEventListener('click',function(e){
+  if(e.target===viewer){closeViewer();}
+});
+document.addEventListener('keydown',function(e){
+  if(viewer.hidden){return;}
+  if(e.key==='Escape'){closeViewer();}
+  else if(e.key==='ArrowLeft'&&cur.imgs.length>1){go(-1);}
+  else if(e.key==='ArrowRight'&&cur.imgs.length>1){go(1);}
+  else if(e.key==='Tab'){
+    var f=viewer.querySelectorAll('button:not([hidden])');
+    if(!f.length){return;}
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+
+/* ---------- cover thumbnail in each box ---------- */
+function show(box,imgs,label,alt){
+  if(!imgs.length){return;}
+  var n=imgs.length, title=alt;
+  box.classList.add('has');
+  box.innerHTML='<p class="cap">'+label+(n>1?' ('+n+')':'')+'</p>';
+  var b=document.createElement('button');
+  b.type='button';
+  b.className='thumb';
+  b.setAttribute('aria-label','Open '+label.toLowerCase()+' viewer'+(n>1?', '+n+' images':''));
+  var cover=imgs[0];
+  cover.alt='';
+  b.appendChild(cover);
+  var badge=document.createElement('span');
+  badge.className='badge';
+  badge.textContent=n>1?'View all '+n:'Click to enlarge';
+  b.appendChild(badge);
+  b.onclick=function(){openViewer(imgs,0,title,b);};
+  box.appendChild(b);
+}
+
+document.querySelectorAll('.slot-cert').forEach(async function(box){
+  var n=box.dataset.n;
+  var bases=['cert/sem'+n,'cert/SEM'+n,'cert/Sem'+n];
+  for(var i=0;i<bases.length;i++){
+    var im=await loadAny(bases[i]);
+    if(im){show(box,[im],'Certificate','Seminar '+n+' certificate');return;}
+  }
+});
+document.querySelectorAll('.slot-ss').forEach(async function(box){
+  var n=box.dataset.n, found=[], prefix=null;
+  var prefixes=['ss/sem'+n+'/S'+n+'P','ss/SEM'+n+'/S'+n+'P','ss/Sem'+n+'/S'+n+'P','ss/S'+n+'P','ss/sem'+n+'/s'+n+'p','ss/s'+n+'p'];
+  for(var i=0;i<prefixes.length;i++){
+    var first=await loadAny(prefixes[i]+'1');
+    if(first){prefix=prefixes[i];found.push(first);break;}
+  }
+  if(!prefix){return;}
+  var miss=0;
+  for(var k=2;k<=MAX&&miss<2;k++){
+    var im=await loadAny(prefix+k);
+    if(im){found.push(im);miss=0;}else{miss++;}
+  }
+  show(box,found,'Screenshots','Seminar '+n+' screenshot');
+});
+})();
+</script>
+</body>
+</html>
